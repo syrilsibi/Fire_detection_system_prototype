@@ -1,0 +1,282 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/design-system.css' %}">
+    <script src="{% static 'js/toast.js' %}" defer></script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-secondary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: var(--spacing-lg);
+            font-family: var(--font-family-primary);
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            background: var(--color-white);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-2xl);
+            overflow: hidden;
+            min-height: 600px;
+        }
+
+        .register-form-section {
+            flex: 1;
+            padding: var(--spacing-3xl) var(--spacing-2xl);
+            background: var(--color-white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .register-form-section h1 {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-2xl);
+            text-align: center;
+        }
+
+        .register-form-section form {
+            width: 100%;
+        }
+
+        .register-form-section .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .register-form-section input[type="text"],
+        .register-form-section input[type="email"],
+        .register-form-section input[type="password"] {
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md);
+            font-size: var(--font-size-base);
+            font-family: var(--font-family-primary);
+            color: var(--text-primary);
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--color-gray-300);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .register-form-section input[type="text"]:focus,
+        .register-form-section input[type="email"]:focus,
+        .register-form-section input[type="password"]:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background-color: var(--color-white);
+            box-shadow: 0 0 0 3px rgba(40, 120, 235, 0.1);
+        }
+
+        .register-form-section input[type="text"]::placeholder,
+        .register-form-section input[type="email"]::placeholder,
+        .register-form-section input[type="password"]::placeholder {
+            color: var(--color-gray-400);
+        }
+
+        .register-welcome-section {
+            flex: 1;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: var(--color-white);
+            padding: var(--spacing-3xl) var(--spacing-2xl);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-welcome-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .register-welcome-section > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .register-welcome-section i {
+            font-size: 5rem;
+            margin-bottom: var(--spacing-xl);
+            opacity: 0.9;
+        }
+
+        .register-welcome-section h2 {
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-lg);
+            letter-spacing: 0.02em;
+        }
+
+        .register-welcome-section p {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--spacing-2xl);
+            opacity: 0.95;
+            line-height: var(--line-height-relaxed);
+        }
+
+        .register-welcome-section .button-group {
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .register-welcome-section input[type="submit"],
+        .register-welcome-section input[type="reset"],
+        .register-welcome-section button {
+            padding: var(--spacing-md) var(--spacing-xl);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-semibold);
+            border-radius: var(--radius-md);
+            border: 2px solid var(--color-white);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-transform: none;
+        }
+
+        .register-welcome-section input[type="submit"] {
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            border-color: var(--color-white);
+        }
+
+        .register-welcome-section input[type="submit"]:hover {
+            background-color: var(--bg-secondary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .register-welcome-section input[type="reset"] {
+            background-color: transparent;
+            color: var(--color-white);
+            border-color: var(--color-white);
+        }
+
+        .register-welcome-section input[type="reset"]:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .register-welcome-section button {
+            background-color: transparent;
+            color: var(--color-white);
+            border-color: var(--color-white);
+        }
+
+        .register-welcome-section button:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .register-container {
+                flex-direction: column;
+                max-width: 500px;
+            }
+
+            .register-welcome-section {
+                order: -1;
+                padding: var(--spacing-2xl) var(--spacing-lg);
+            }
+
+            .register-welcome-section h2 {
+                font-size: var(--font-size-3xl);
+            }
+
+            .register-welcome-section i {
+                font-size: 3.5rem;
+            }
+
+            .register-form-section {
+                padding: var(--spacing-2xl) var(--spacing-lg);
+            }
+
+            .register-welcome-section .button-group {
+                flex-direction: column;
+            }
+
+            .register-welcome-section input[type="submit"],
+            .register-welcome-section input[type="reset"],
+            .register-welcome-section button {
+                width: 100%;
+            }
+        }
+    </style>
+    {% if messages %}
+        {% for msg in messages %}
+            <div data-django-message="{{ msg }}" data-django-message-type="{% if 'error' in msg.tags %}error{% else %}info{% endif %}" style="display: none;"></div>
+        {% endfor %}
+    {% endif %}
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-form-section">
+            <h1>User registration</h1>
+            <form method="post" action="{% url 'user_register' %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-group">
+                    <input type="text" placeholder="Enter firstname" name="first_name" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="Enter lastname" name="last_name" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="Username" name="user_name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Enter email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Enter second email" name="email1" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Enter password" name="psw" required>
+                </div>
+        </div>
+        <div class="register-welcome-section">
+            <i class="fas fa-user-plus"></i>
+            <h2>Hello, user!</h2>
+            <p>Enter your personal details and start journey with us</p>
+            <div class="button-group">
+                <input type="submit" value="Create account">
+                <input type="reset" value="Cancel">
+                <button type="button" onclick="location.href='{% url 'login' %}'">Back</button>
+            </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

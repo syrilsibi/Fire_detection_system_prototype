@@ -1,0 +1,109 @@
+/* General styles */
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(to right, #141E30, #243B55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Login container */
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    color: white;
+}
+
+/* Logo */
+.logo {
+    width: 60px;
+    margin-bottom: 20px;
+}
+
+/* Input fields */
+.input-group {
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #00A8E8;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #007BCE;
+}
+
+/* Error Messages */
+.error-message {
+    color: #ff4d4d;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* Links */
+.forgot, .create-account {
+    margin-top: 15px;
+}
+
+.forgot a, .create-account a {
+    text-decoration: none;
+    color: #00A8E8;
+    font-weight: bold;
+}
+
+.forgot a:hover, .create-account a:hover {
+    text-decoration: underline;
+}
+.profile-pic {
+    width: 120px;  /* Passport size width */
+    height: 150px; /* Passport size height */
+    object-fit: cover; /* Ensures proper fitting */
+    border-radius: 5px; /* Slight rounding */
+    border: 1px solid #ccc; /* Optional border */
+}
+
+#upload-input {
+    margin-top: 10px;
+}
+
+.delete-btn {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    margin-top: 5px;
+    display: block;
+}

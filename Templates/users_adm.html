@@ -1,0 +1,260 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>User Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/design-system.css' %}">
+    <script src="{% static 'js/toast.js' %}" defer></script>
+    <style>
+        body {
+            background: var(--bg-secondary);
+            min-height: 100vh;
+            padding: var(--spacing-xl) var(--spacing-lg);
+            font-family: var(--font-family-primary);
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            background: var(--color-white);
+            padding: var(--spacing-2xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--spacing-xl);
+            text-align: center;
+        }
+
+        .page-header h2 {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .table-card {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .table-card .table {
+            margin: 0;
+        }
+
+        .table-card .table th {
+            background-color: var(--bg-secondary);
+            font-weight: var(--font-weight-semibold);
+            text-transform: uppercase;
+            font-size: var(--font-size-xs);
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-bottom: 2px solid var(--color-gray-200);
+        }
+
+        .table-card .table td {
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-bottom: 1px solid var(--color-gray-200);
+            vertical-align: middle;
+        }
+
+        .table-card .table tbody tr {
+            transition: background-color var(--transition-fast);
+        }
+
+        .table-card .table tbody tr:hover {
+            background-color: var(--bg-secondary);
+        }
+
+        .table-card .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-medium);
+            border-radius: var(--radius-full);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .status-allowed {
+            background-color: var(--color-success-light);
+            color: var(--color-success);
+        }
+
+        .status-blocked {
+            background-color: var(--color-error-light);
+            color: var(--color-error);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .btn-action {
+            padding: var(--spacing-xs) var(--spacing-md);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            white-space: nowrap;
+        }
+
+        .btn-block {
+            background-color: var(--color-error);
+            color: var(--color-white);
+        }
+
+        .btn-block:hover {
+            background-color: #dc2626;
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+        .btn-allow {
+            background-color: var(--color-success);
+            color: var(--color-white);
+        }
+
+        .btn-allow:hover {
+            background-color: #059669;
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+        .empty-state {
+            background: var(--color-white);
+            padding: var(--spacing-3xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+
+        .empty-state h1 {
+            color: var(--color-primary);
+            font-size: var(--font-size-2xl);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .back-button-container {
+            text-align: center;
+            margin-top: var(--spacing-xl);
+        }
+
+        .btn-back {
+            padding: var(--spacing-md) var(--spacing-xl);
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-back:hover {
+            background-color: var(--color-primary-dark);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .table-card {
+                overflow-x: auto;
+            }
+
+            .table-card .table {
+                min-width: 600px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn-action {
+                width: 100%;
+            }
+        }
+    </style>
+    {% if messages %}
+        {% for msg in messages %}
+            <div data-django-message="{{ msg }}" data-django-message-type="info" style="display: none;"></div>
+        {% endfor %}
+    {% endif %}
+</head>
+<body>
+    <div class="page-container">
+        <div class="page-header">
+            <h2>User Management</h2>
+        </div>
+
+        {% if rtr %}
+            <div id="tt_tt">
+                <div class="table-card">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in rtr %}
+                                <tr>
+                                    <td>
+                                        <strong>{{i.user.first_name}} {{i.user.last_name}}</strong>
+                                    </td>
+                                    <td>{{i.user.email}}</td>
+                                    <td>
+                                        {% if i.user_role != 'user_blocked' %}
+                                            <span class="status-badge status-allowed">Allowed</span>
+                                        {% else %}
+                                            <span class="status-badge status-blocked">Blocked</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button type="button" class="btn-action btn-block" onclick="if(confirm('Are you sure you want to block this user?')) location.href='{% url 'blocks' i.id %}'" name='blo'>Block</button>
+                                            <button type="button" class="btn-action btn-allow" onclick="if(confirm('Are you sure you want to allow this user?')) location.href='{% url 'allows' i.id %}'" name='all'>Allow</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h1>No users available</h1>
+            </div>
+        {% endif %}
+
+        <div class="back-button-container">
+            <button type="button" class="btn-back" onclick="location.href='{% url 'admin_home' %}'" name='mybtn2'>Back to Admin Home</button>
+        </div>
+    </div>
+</body>
+</html>
+
